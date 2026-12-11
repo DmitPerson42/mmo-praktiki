@@ -1,28 +1,49 @@
-# Практика 1. Классическое машинное обучение (Scikit-Learn)
+# Практика 1. Классические алгоритмы машинного обучения (упрощённая версия)
 
-- **Дисциплина:** Методы машинного обучения (ММО)
-- **ВУЗ:** АНО ВО «РосНОУ», кафедра ИСИиК
-- **Преподаватель:** Марков Артём Алексеевич
-- **Студент:** Галимский Дмитрий Евгеньевич, группа 423м
+**Дисциплина:** Методы машинного обучения (ММО)  
+**Кафедра:** Интеллектуальных информационных систем и кибербезопасности  
+**ВУЗ:** АНО ВО РосНОУ  
+**Преподаватель:** Марков Артём Алексеевич  
+**Студент:** Галимский Дмитрий Евгеньевич, группа 413м  
 
-## Состав работ и результаты на `test`
+Минималистичная реализация 4 классических моделей машинного обучения строго по требованиям `ТЗ_Практики_1-3.pdf` и замечаниям преподавателя: только необходимый минимум чистого кода, понятный для объяснения на защите.
 
-| Ноутбук | Модель и метод | Датасет (Kaggle) | Baseline (`Dummy`) | Итоговая модель (`test`) |
+---
+
+## Состав и датасеты
+
+| № | Файл | Модель | Датасет | Источник |
 |---|---|---|---|---|
-| [1_Линейная_регрессия_LoL.ipynb](1_Линейная_регрессия_LoL.ipynb) | `OLS` / `Ridge` / `Poly(2)+Ridge` (`GridSearchCV`) | [League of Legends 10 min](https://www.kaggle.com/datasets/bobbyscience/league-of-legends-diamond-ranked-games-10-min) | MAE 1192.43, R2 0.0000 | **MAE 283.54 gold**, RMSE 363.51, **R2 0.9417**, MAPE 1.71% |
-| [2_Логистическая_регрессия_CSGO.ipynb](2_Логистическая_регрессия_CSGO.ipynb) | `LogisticRegression` (`GridSearchCV`) + `ColumnTransformer` | [CS:GO Round Winner](https://www.kaggle.com/datasets/christianlillelund/csgo-round-winner-classification) | Acc 0.5107, AUC 0.5000 | **Acc 0.7647**, F1 0.7595, **ROC-AUC 0.8570** |
-| [3_Дерево_решений_Pokemon.ipynb](3_Дерево_решений_Pokemon.ipynb) | `DecisionTreeClassifier` (ручной перебор `max_depth=1..10`, `plot_tree`) | [Pokemon with stats](https://www.kaggle.com/datasets/abcsds/pokemon) | Acc 0.9187, Macro F1 0.4788 | **Acc 0.9250**, F1(1) 0.4545, **Macro F1 0.7071**, AUC 0.6766 |
-| [4_Случайный_лес_Chess.ipynb](4_Случайный_лес_Chess.ipynb) | `RandomForestClassifier` (`RandomizedSearchCV`, сравнение `class_weight`) | [Chess Game Dataset (Lichess)](https://www.kaggle.com/datasets/datasnaek/chess) | Acc 0.4995, Macro F1 0.2221 | **Acc 0.6140**, **Macro F1 0.4160**, Weighted F1 0.5967 |
+| 1 | `1_Линейная_регрессия.ipynb` | Линейная регрессия / `Ridge` (`GridSearchCV`) | California Housing (20640 x 8) | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html) / [StatLib](https://www.dcc.fc.up.pt/~ltorgo/Regression/cal_housing.html) |
+| 2 | `2_Логистическая_регрессия.ipynb` | Логистическая регрессия (`GridSearchCV`) | Breast Cancer Wisconsin (569 x 30) | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html) / [UCI](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic) |
+| 3 | `3_Дерево_решений.ipynb` | Дерево решений (`max_depth=2`) | Iris (150 x 4, 149 после удаления дубликата) | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) / [UCI](https://archive.ics.uci.edu/dataset/53/iris) |
+| 4 | `4_Случайный_лес.ipynb` | Случайный лес (`RandomizedSearchCV`) | Wine (178 x 13) | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html) / [UCI](https://archive.ics.uci.edu/dataset/109/wine) |
 
-## Методология
-- Все преобразования (`StandardScaler`, `OneHotEncoder`) объединены в `Pipeline`/`ColumnTransformer` и обучаются строго на `train`.
-- В каждом ноутбуке проведены проверка пропусков, точных и неявных дубликатов, диагностика выбросов по IQR, EDA с полной матрицей корреляций без маски и однократный замер на отложенном `test`.
+---
 
-## Запуск
+## Результаты на тестовой выборке (`test`)
+
+| № | Модель | Метрики на тесте | Базовая линия (`Dummy`) |
+|---|---|---|---|
+| 1 | `Ridge(alpha=0.1)` (California Housing, в `$`) | `MAE = 53 330.17 $`, `RMSE = 74 951.52 $`, `R2 = 0.5713` | `DummyRegressor(mean)`: `MAE = 90 529.57 $`, `RMSE = 114 480.56 $`, `R2 = -0.0001` |
+| 2 | `LogisticRegression(C=0.1)` (Breast Cancer) | `Accuracy = 0.9825`, `Precision = 0.9726`, `Recall = 1.0000`, `F1 = 0.9861`, `ROC-AUC = 0.9954` | `DummyClassifier(most_frequent)`: `Accuracy = 0.6228`, `F1 = 0.7676`, `ROC-AUC = 0.5000` |
+| 3 | `DecisionTreeClassifier(max_depth=2)` (Iris) | `Accuracy = 0.9000`, `Macro F1 = 0.8977` | `DummyClassifier(most_frequent)`: `Accuracy = 0.3333`, `Macro F1 = 0.1667` |
+| 4 | `RandomForestClassifier` (Wine) | `Accuracy = 1.0000`, `Macro F1 = 1.0000` | `DummyClassifier(most_frequent)`: `Accuracy = 0.3889`, `Macro F1 = 0.1867` |
+
+---
+
+## Что соблюдено по ТЗ
+
+- **Ячейка 1 (код):** только `%pip install -q ...`.
+- **Ячейка 2 (код):** все импорты и `SEED = 42` (поздних импортов по ноутбуку нет).
+- **Структура:** пояснения в Markdown, логика в коде; в каждом ноутбуке по 14 ячеек (7 Markdown + 7 Code, ~87-107 строк кода).
+- **Очистка и EDA:** явные проверки пропусков (`isna().sum()`), дубликатов (`duplicated().sum()`), выбросов (IQR), графики распределений и полные матрицы корреляций без маски.
+- **Оценка:** разделение на `train / val / test` (60 / 20 / 20), сравнение с `DummyRegressor` / `DummyClassifier`.
+
+## Как запустить
+
 ```bash
 pip install -r requirements.txt
 ```
-Откройте нужный `.ipynb` локально или в Google Colab. Датасеты загружаются автоматически через `kagglehub`.
 
-## Лицензия
-Проект распространяется под лицензией [MIT](LICENSE).
+В Google Colab достаточно открыть нужный `.ipynb` и нажать **Среда выполнения -> Выполнить все**.
