@@ -24,5 +24,8 @@ pip install -r requirements.txt
 ```
 Откройте `Praktika_3_RuBERT_Fake_News_v3.ipynb` и выполните все ячейки последовательно.
 
+## Коммиты
+Все коммиты в репозитории пишутся на английском языке (All commits are written in English).
+
 ## Лицензия
 [MIT](../LICENSE)

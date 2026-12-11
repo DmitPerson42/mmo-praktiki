@@ -47,3 +47,6 @@ pip install -r requirements.txt
 ```
 
 В Google Colab достаточно открыть нужный `.ipynb` и нажать **Среда выполнения -> Выполнить все**.
+
+## Коммиты
+Все коммиты в репозитории пишутся на английском языке (All commits are written in English).

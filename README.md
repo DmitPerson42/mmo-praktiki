@@ -9,3 +9,8 @@
 | 3 | Fine-tuning RuBERT, классификация фейковых новостей | [praktika-3](praktika-3) |
 
 Зависимости и запуск описаны в README и requirements.txt каждой папки. Датасет MNIST скачивается автоматически (в репозиторий не включён).
+
+Подробная расшифровка всех графиков и выводов: [GRAFIKI_I_VYVODY.md](GRAFIKI_I_VYVODY.md).
+
+## Правила ведения репозитория
+- Все коммиты в репозитории оформляются на английском языке (All commits in this repository are written in English).
